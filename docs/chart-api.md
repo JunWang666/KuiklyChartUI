@@ -158,3 +158,63 @@ X 轴为分类轴，标签取各数据点的 `label`。当前 `minimum`、`maxim
 `AxisConfig`、`GridConfig`、`LegendConfig`、`InteractionConfig` 与 `ChartStyle`
 均为不可变数据类。
 
+## 10. 饼图与环形图
+
+### 入口
+
+```kotlin
+fun ViewContainer<*, *>.PieChart(init: PieChartScope.() -> Unit)
+fun ViewContainer<*, *>.DonutChart(init: PieChartScope.() -> Unit)
+```
+
+`PieChart` 的默认内半径为 0；`DonutChart` 的默认内半径比例为 `0.58f`。
+
+### `PieChartScope`
+
+| API | 类型/默认值 | 说明 |
+|---|---|---|
+| `title` | `String = ""` | 图表标题 |
+| `centerText` | `String = ""` | 环形图中心文本 |
+| `height` | `Float = 280f` | 组件高度 |
+| `width` | `Float? = null` | 固定宽度；空值时沿父容器拉伸 |
+| `interactionEnabled` | `true` | 是否启用切片点击 |
+| `slice(label, value, color?)` | DSL | 添加正数切片；省略颜色时使用调色板 |
+| `labels {}` | DSL | 配置切片标签 |
+| `legend {}` | DSL | 配置图例 |
+| `style {}` | DSL | 配置半径、背景和选中效果 |
+| `onSliceSelected {}` | 回调 | 切片点击回调 |
+
+每个饼图至少需要一个切片，并且切片值必须大于零。组件根据所有切片之和自动计算
+`PieSelection.percentage`。
+
+### 标签
+
+`PieLabelBuilder`：
+
+| 属性 | 默认值 | 说明 |
+|---|---|---|
+| `visible` | `true` | 标签总开关 |
+| `showLabel` | `false` | 显示切片名称 |
+| `showValue` | `false` | 显示原始数值 |
+| `showPercentage` | `true` | 显示百分比 |
+| `color` | 白色 | 标签颜色 |
+| `fontSize` | `11f` | 标签字号 |
+| `minimumSweepDegrees` | `16f` | 小于该角度的切片不绘制内部标签 |
+
+### 样式
+
+`PieChartStyleBuilder`：
+
+| 属性 | 默认值 |
+|---|---|
+| `backgroundColor` | 白色 |
+| `titleColor` | `#101828` |
+| `titleFontSize` | `16f` |
+| `innerRadiusRatio` | 饼图 `0f`，环形图 `0.58f` |
+| `outerRadiusRatio` | `0.82f` |
+| `selectedOffset` | `8f` |
+| `centerTextColor` | `#344054` |
+| `centerTextFontSize` | `13f` |
+
+单击切片后，该切片会沿角平分线向外突出；双击图表可清除选中状态。环形图中心区域
+不参与命中测试。

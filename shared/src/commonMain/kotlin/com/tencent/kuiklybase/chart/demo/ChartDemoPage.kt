@@ -7,7 +7,9 @@ import com.tencent.kuikly.core.pager.Pager
 import com.tencent.kuikly.core.views.Scroller
 import com.tencent.kuikly.core.views.Text
 import com.tencent.kuiklybase.chart.BarChart
+import com.tencent.kuiklybase.chart.DonutChart
 import com.tencent.kuiklybase.chart.LineChart
+import com.tencent.kuiklybase.chart.PieChart
 
 @Page("chart", supportInLocal = true)
 class ChartDemoPage : Pager() {
@@ -111,8 +113,61 @@ class ChartDemoPage : Pager() {
                         println("selected bar: ${selection.series.name}/${selection.point.label}")
                     }
                 }
+
+                Text {
+                    attr {
+                        text("平台用户占比")
+                        color(Color(0xFF101828))
+                        fontSize(18f)
+                        fontWeightSemiBold()
+                        margin(top = 24f, bottom = 8f)
+                    }
+                }
+
+                PieChart {
+                    title = "设备分布"
+                    height = 280f
+                    slice("Android", 52, Color(0xFF3B82F6))
+                    slice("iOS", 31, Color(0xFF8B5CF6))
+                    slice("Web", 12, Color(0xFF10B981))
+                    slice("HarmonyOS", 5, Color(0xFFF59E0B))
+                    labels {
+                        showPercentage = true
+                        minimumSweepDegrees = 18f
+                    }
+                    onSliceSelected { selection ->
+                        println("selected pie slice: ${selection.slice.label}")
+                    }
+                }
+
+                Text {
+                    attr {
+                        text("订单状态")
+                        color(Color(0xFF101828))
+                        fontSize(18f)
+                        fontWeightSemiBold()
+                        margin(top = 24f, bottom = 8f)
+                    }
+                }
+
+                DonutChart {
+                    title = "本月订单"
+                    centerText = "1,248"
+                    height = 280f
+                    slice("已完成", 68, Color(0xFF10B981))
+                    slice("处理中", 22, Color(0xFF3B82F6))
+                    slice("已取消", 10, Color(0xFFEF4444))
+                    labels {
+                        showPercentage = true
+                    }
+                    legend {
+                        visible = true
+                    }
+                    style {
+                        selectedOffset = 10f
+                    }
+                }
             }
         }
     }
 }
-

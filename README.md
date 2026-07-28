@@ -9,6 +9,8 @@ KuiklyChart 是基于 [KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI) Canvas
 - 折线图：多序列趋势、数据点、数值标签、坐标轴和网格线
 - 柱状图：分组对比、单序列颜色或逐柱配色、正负值与数值标签
 - 面积图：作为折线图的填充扩展
+- 饼图：切片占比、自动配色、百分比标签、图例与点击选中
+- 环形图：可配置内外半径、中心文本、切片突出显示
 - 声明式 DSL：`Chart`、`LineChart` 和 `BarChart` 三个入口
 - 基础交互：点击数据项、选中高亮、双击复位
 - 手势交互：拖拽平移、双指缩放、视口变化回调
@@ -132,6 +134,35 @@ Chart {
     }
     line("目标") {
         points("1月" to 24, "2月" to 24, "3月" to 24)
+    }
+}
+```
+
+饼图和环形图：
+
+```kotlin
+PieChart {
+    title = "设备分布"
+    slice("Android", 52, Color(0xFF3B82F6))
+    slice("iOS", 31, Color(0xFF8B5CF6))
+    slice("Web", 17, Color(0xFF10B981))
+    labels {
+        showPercentage = true
+    }
+    onSliceSelected { selection ->
+        println("${selection.slice.label}: ${selection.percentage}")
+    }
+}
+
+DonutChart {
+    title = "订单状态"
+    centerText = "1,248"
+    slice("已完成", 68, Color(0xFF10B981))
+    slice("处理中", 22, Color(0xFF3B82F6))
+    slice("已取消", 10, Color(0xFFEF4444))
+    style {
+        innerRadiusRatio = 0.58f
+        selectedOffset = 10f
     }
 }
 ```
