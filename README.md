@@ -31,7 +31,10 @@ KuiklyChart 是基于 [KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI) Canvas
 
 1. 在 GitHub Releases 创建并发布 `v1.0.0` 形式的语义化版本。
 2. 工作流会使用去掉 `v` 的标签值作为 Maven 版本，先运行组件测试。
-3. 测试通过后，发布 `com.tencent.kuiklybase:KuiklyChart:<version>` 到仓库 Packages。
+3. 测试通过后，发布 `com.tencent.kuiklybase:kuiklychart:<version>` 到仓库 Packages。
+
+也可以打开仓库的 **Actions → Publish GitHub Package → Run workflow**，选择要发布的
+分支并输入版本号（例如 `1.0.1`）手动发布。版本号可以带 `v` 前缀。
 
 工作流使用仓库自动生成的 `GITHUB_TOKEN`，不需要额外配置发布 Secret。同一 Maven
 版本不能重复发布；重新发布时需要使用新的版本号。
@@ -62,7 +65,7 @@ githubToken=具有read:packages权限的Personal Access Token
 
 ```kotlin
 dependencies {
-    implementation("com.tencent.kuiklybase:KuiklyChart:1.0.0")
+    implementation("com.tencent.kuiklybase:kuiklychart:1.0.0")
 }
 ```
 

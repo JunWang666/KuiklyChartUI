@@ -1,3 +1,5 @@
+import org.gradle.api.publish.maven.MavenPublication
+
 plugins {
     kotlin("multiplatform")
     id("com.android.library")
@@ -83,3 +85,8 @@ publishing {
     }
 }
 
+afterEvaluate {
+    publishing.publications.withType<MavenPublication>().configureEach {
+        artifactId = artifactId.lowercase()
+    }
+}

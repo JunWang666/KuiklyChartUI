@@ -4,18 +4,24 @@ on:
   release:
     types:
       - published
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Maven version to publish, for example 1.0.1
+        required: true
+        type: string
 
 permissions:
   contents: read
   packages: write
 
 concurrency:
-  group: publish-${{ github.event.release.tag_name }}
+  group: publish-${{ github.event.release.tag_name || inputs.version }}
   cancel-in-progress: false
 
 jobs:
   publish:
-    name: Publish ${{ github.event.release.tag_name }}
+    name: Publish ${{ github.event.release.tag_name || inputs.version }}
     runs-on: macos-latest
 
     steps:
@@ -34,11 +40,11 @@ jobs:
       - name: Prepare version and Gradle Wrapper
         shell: bash
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          REQUESTED_VERSION: ${{ github.event.release.tag_name || inputs.version }}
         run: |
-          version="${RELEASE_TAG#v}"
+          version="${REQUESTED_VERSION#v}"
           if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
-            echo "Release tag must be a semantic version such as v1.0.0" >&2
+            echo "Version must be a semantic version such as 1.0.0 or v1.0.0" >&2
             exit 1
           fi
           echo "ORG_GRADLE_PROJECT_mavenVersion=$version" >> "$GITHUB_ENV"
@@ -53,4 +59,3 @@ jobs:
           ORG_GRADLE_PROJECT_mavenUsername: ${{ github.actor }}
           ORG_GRADLE_PROJECT_mavenPassword: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :KuiklyChart:publish --no-parallel
-
