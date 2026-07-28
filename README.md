@@ -23,6 +23,39 @@ KuiklyChart 是基于 [KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI) Canvas
 ./gradlew :KuiklyChart:publishToMavenLocal
 ```
 
+### 发布到 GitHub Packages
+
+仓库通过 [Publish GitHub Package](.github/workflows/publish.yml) 工作流自动发布 Maven 包：
+
+1. 在 GitHub Releases 创建并发布 `v1.0.0` 形式的语义化版本。
+2. 工作流会使用去掉 `v` 的标签值作为 Maven 版本，先运行组件测试。
+3. 测试通过后，发布 `com.tencent.kuiklybase:KuiklyChart:<version>` 到仓库 Packages。
+
+工作流使用仓库自动生成的 `GITHUB_TOKEN`，不需要额外配置发布 Secret。同一 Maven
+版本不能重复发布；重新发布时需要使用新的版本号。
+
+消费 GitHub Packages 中的组件时，添加 Maven 仓库：
+
+```kotlin
+maven {
+    url = uri("https://maven.pkg.github.com/junwang666/kuiklychartui")
+    credentials {
+        username = providers.gradleProperty("githubUser").orNull
+            ?: System.getenv("GITHUB_USER")
+        password = providers.gradleProperty("githubToken").orNull
+            ?: System.getenv("GITHUB_TOKEN")
+    }
+}
+```
+
+下载 GitHub Packages 中的公开 Maven 包同样需要认证。建议在消费方本机的
+`~/.gradle/gradle.properties` 配置凭据，不要提交到仓库：
+
+```properties
+githubUser=你的GitHub用户名
+githubToken=具有read:packages权限的Personal Access Token
+```
+
 在业务的 `commonMain` 中添加依赖：
 
 ```kotlin
@@ -165,4 +198,3 @@ KuiklyChartUI/
 ## License
 
 KuiklyChart 遵循仓库中的 [LICENSE](LICENSE)。
-

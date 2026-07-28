@@ -1,0 +1,56 @@
+name: Publish GitHub Package
+
+on:
+  release:
+    types:
+      - published
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish ${{ github.event.release.tag_name }}
+    runs-on: macos-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare version and Gradle Wrapper
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${RELEASE_TAG#v}"
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "Release tag must be a semantic version such as v1.0.0" >&2
+            exit 1
+          fi
+          echo "ORG_GRADLE_PROJECT_mavenVersion=$version" >> "$GITHUB_ENV"
+          chmod +x gradlew
+
+      - name: Run component tests
+        run: ./gradlew :KuiklyChart:testDebugUnitTest --no-parallel
+
+      - name: Publish to GitHub Packages
+        env:
+          ORG_GRADLE_PROJECT_mavenRepoUrl: https://maven.pkg.github.com/junwang666/kuiklychartui
+          ORG_GRADLE_PROJECT_mavenUsername: ${{ github.actor }}
+          ORG_GRADLE_PROJECT_mavenPassword: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew :KuiklyChart:publish --no-parallel
+
