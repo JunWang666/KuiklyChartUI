@@ -32,6 +32,7 @@ dependencies {
 ```
 
 最小折线图：
+![img.png](docs/img/img.png)
 
 ```kotlin
 LineChart {
@@ -62,6 +63,8 @@ LineChart {
 ```
 
 分组柱状图与逐柱配色：
+
+![img_1.png](docs/img/img_1.png)
 
 ```kotlin
 BarChart {
