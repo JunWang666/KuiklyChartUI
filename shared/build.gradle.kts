@@ -58,7 +58,7 @@ dependencies {
 }
 
 android {
-    namespace = "com.tencent.kuiklybase.chart.demo.shared"
+    namespace = "io.github.junwang666.kuiklychart.demo.shared"
     compileSdk = 34
     defaultConfig {
         minSdk = 21
@@ -68,4 +68,3 @@ android {
         targetCompatibility = JavaVersion.VERSION_1_8
     }
 }
-

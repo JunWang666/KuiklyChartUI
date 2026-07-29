@@ -9,7 +9,7 @@ val mavenVersion = providers.gradleProperty("mavenVersion")
     .getOrElse("1.0.0")
 val publicationGroup = providers.gradleProperty("groupId")
     .orElse(providers.gradleProperty("GROUP_ID"))
-    .getOrElse("com.tencent.kuiklybase")
+    .getOrElse("io.github.junwang666")
 
 group = publicationGroup
 version = mavenVersion
@@ -44,7 +44,7 @@ kotlin {
 }
 
 android {
-    namespace = "com.tencent.kuiklybase.chart"
+    namespace = "io.github.junwang666.kuiklychart"
     compileSdk = 34
     defaultConfig {
         minSdk = 21
@@ -60,4 +60,3 @@ publishing {
         mavenLocal()
     }
 }
-

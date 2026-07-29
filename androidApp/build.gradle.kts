@@ -4,10 +4,10 @@ plugins {
 }
 
 android {
-    namespace = "com.tencent.kuiklybase.chart.demo"
+    namespace = "io.github.junwang666.kuiklychart.demo"
     compileSdk = 34
     defaultConfig {
-        applicationId = "com.tencent.kuiklybase.chart.demo"
+        applicationId = "io.github.junwang666.kuiklychart.demo"
         minSdk = 23
         targetSdk = 30
         versionCode = 1
@@ -54,7 +54,7 @@ tasks.register<Exec>("runDebug") {
             "am",
             "start",
             "-n",
-            "com.tencent.kuiklybase.chart.demo/.KuiklyRenderActivity"
+            "io.github.junwang666.kuiklychart.demo/.KuiklyRenderActivity"
         )
     }
 }
